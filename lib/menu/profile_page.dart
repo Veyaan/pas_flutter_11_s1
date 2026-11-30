@@ -30,112 +30,67 @@ class Profile extends StatelessWidget {
             const SizedBox(height: 10),
 
             const CircleAvatar(
-              radius: 50,
-              backgroundColor: accent,
-              child: Icon(
-                Icons.person,
-                size: 60,
-                color: text,
-              ),
-            ),
-
-            const SizedBox(height: 12),
-
-            const Text(
-              "Favian",
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-                color: text,
-              ),
-            ),
-
-            const SizedBox(height: 4),
-
-            const Text(
-              "Github: @Veeyan",
-              style: TextStyle(
-                fontSize: 14,
-                color: muted,
-              ),
-            ),
+            radius: 50,
+            backgroundColor: accent,
+            backgroundImage: const AssetImage('assets/images/profile.jpg'),
+            child: const SizedBox(),
+          ),
 
             const SizedBox(height: 24),
 
             const Divider(color: border),
             const SizedBox(height: 10),
 
-            _buildProfileMenuItem(
-              icon: Icons.edit_outlined,
-              title: "Edit Profil",
-              onTap: () {},
+            Card(
+            color: surface,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: const BorderSide(color: border),
             ),
+            child: const Column(
+              children: [
+                ListTile(
+                  leading: Icon(Icons.person_outline, color: accent),
+                  title: Text("Nama Lengkap", style: TextStyle(color: muted)),
+                  subtitle: Text("Favian Alden Sulistyo",
+                      style: TextStyle(color: text)),
+                ),
 
-            _buildProfileMenuItem(
-              icon: Icons.history,
-              title: "Riwayat",
-              onTap: () {},
-            ),
+                Divider(color: border, height: 1),
 
-            _buildProfileMenuItem(
-              icon: Icons.location_on_outlined,
-              title: "Alamat",
-              onTap: () {},
-            ),
+                ListTile(
+                  leading: Icon(Icons.code, color: accent),
+                  title: Text("Github", style: TextStyle(color: muted)),
+                  subtitle: Text("@Veeyan", style: TextStyle(color: text)),
+                ),
 
-            _buildProfileMenuItem(
-              icon: Icons.settings_outlined,
-              title: "Pengaturan",
-              onTap: () {},
+                Divider(color: border, height: 1),
+
+                ListTile(
+                  leading: Icon(Icons.school_outlined, color: accent),
+                  title: Text("Kelas", style: TextStyle(color: muted)),
+                  subtitle: Text("11 PPLG 2",
+                  style: TextStyle(color: text)),
+                ),
+
+                Divider(color: border, height: 1),
+
+                ListTile(
+                  leading: Icon(Icons.numbers, color: accent),
+                  title: Text("Nomor Absen", style: TextStyle(color: muted)),
+                  subtitle: Text("13",
+                      style: TextStyle(color: text)),
+                ),
+              ],
             ),
+          ),
 
             const SizedBox(height: 10),
             const Divider(color: border),
             const SizedBox(height: 10),
-
-            _buildProfileMenuItem(
-              icon: Icons.logout,
-              title: "Keluar",
-              textColor: Colors.redAccent,
-              iconColor: Colors.redAccent,
-              onTap: () {},
-            ),
           ],
         ),
       ),
-    );
-  }
-
-  Widget _buildProfileMenuItem({
-    required IconData icon,
-    required String title,
-    required VoidCallback onTap,
-    Color textColor = text,
-    Color iconColor = accent,
-  }) {
-    return ListTile(
-      leading: Container(
-        padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(
-          color: iconColor.withOpacity(0.1),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Icon(icon, color: iconColor),
-      ),
-      title: Text(
-        title,
-        style: TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w500,
-          color: textColor,
-        ),
-      ),
-      trailing: const Icon(
-        Icons.arrow_forward_ios_rounded,
-        size: 16,
-        color: muted,
-      ),
-      onTap: onTap,
     );
   }
 }

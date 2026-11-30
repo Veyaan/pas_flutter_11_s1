@@ -10,6 +10,8 @@ class DetailMakananPage extends StatelessWidget {
 
   final jumlah = TextEditingController();
   var hasilHitung = 0.0.obs;
+  var hasilPPN = 0.0.obs;
+  var hasilTotal = 0.0.obs;
 
   @override
   Widget build(BuildContext context) {
@@ -120,15 +122,26 @@ class DetailMakananPage extends StatelessWidget {
                 );
                 return;
               }else{
-                hasilHitung.value = controller.makanan.harga*jumlah*0.05;
+                hasilHitung.value = controller.makanan.harga*double.parse(jumlah.text);
+                hasilPPN.value = hasilHitung.value*0.05;
+                hasilTotal.value = hasilHitung.value+hasilPPN.value;
               }
             },
           ),
 
+          const Text(
+              "Subtotal:",
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Color.fromARGB(255, 6, 2, 0),
+              ),
+            ),
+
           SizedBox(height: 10),
 
           Container(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(7),
               decoration: BoxDecoration(
                 color: const Color.fromARGB(255, 234, 160, 124),
                 borderRadius: BorderRadius.circular(8),
@@ -139,6 +152,70 @@ class DetailMakananPage extends StatelessWidget {
               child: Obx(
                 () => CustomText(
                   text: hasilHitung.value.toString(),
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: const Color.fromARGB(255, 11, 11, 11),
+                ),
+              ),
+            ),
+
+            SizedBox(height: 20),
+
+            const Text(
+              "PPN 5%:",
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Color.fromARGB(255, 6, 2, 0),
+              ),
+            ),
+
+            SizedBox(height: 10),
+
+            Container(
+              padding: const EdgeInsets.all(7),
+              decoration: BoxDecoration(
+                color: const Color.fromARGB(255, 234, 160, 124),
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(
+                  color: const Color.fromARGB(255, 255, 255, 255),
+                ),
+              ),
+              child: Obx(
+                () => CustomText(
+                  text: hasilPPN.value.toString(),
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: const Color.fromARGB(255, 11, 11, 11),
+                ),
+              ),
+            ),
+
+            SizedBox(height: 20),
+
+            const Text(
+              "Total bayar:",
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Color.fromARGB(255, 6, 2, 0),
+              ),
+            ),
+
+            SizedBox(height: 10),
+
+            Container(
+              padding: const EdgeInsets.all(7),
+              decoration: BoxDecoration(
+                color: const Color.fromARGB(255, 190, 139, 139),
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(
+                  color: const Color.fromARGB(255, 255, 255, 255),
+                ),
+              ),
+              child: Obx(
+                () => CustomText(
+                  text: hasilTotal.value.toString(),
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
                   color: const Color.fromARGB(255, 11, 11, 11),
