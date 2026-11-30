@@ -50,7 +50,7 @@ class DetailMakananPage extends StatelessWidget {
             ),
 
             Text(
-              "Harga: ${controller.makanan.harga}",
+              "Harga: ${controller.makanan.harga.toStringAsFixed(0)}",
               style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -151,7 +151,7 @@ class DetailMakananPage extends StatelessWidget {
               ),
               child: Obx(
                 () => CustomText(
-                  text: hasilHitung.value.toString(),
+                  text: hasilHitung.value.toStringAsFixed(0),
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
                   color: const Color.fromARGB(255, 11, 11, 11),
@@ -183,7 +183,7 @@ class DetailMakananPage extends StatelessWidget {
               ),
               child: Obx(
                 () => CustomText(
-                  text: hasilPPN.value.toString(),
+                  text: hasilPPN.value.toStringAsFixed(0),
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
                   color: const Color.fromARGB(255, 11, 11, 11),
@@ -215,7 +215,7 @@ class DetailMakananPage extends StatelessWidget {
               ),
               child: Obx(
                 () => CustomText(
-                  text: hasilTotal.value.toString(),
+                  text: hasilTotal.value.toStringAsFixed(0),
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
                   color: const Color.fromARGB(255, 11, 11, 11),

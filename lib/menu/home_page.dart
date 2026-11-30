@@ -87,7 +87,7 @@ class Home extends StatelessWidget {
                                     ),
                                     const SizedBox(height: 4),
                                     Text(
-                                      "Rp"+(makanan.harga.toString()),
+                                      "Rp"+(makanan.harga.toStringAsFixed(0)),
                                       style: TextStyle(
                                         color: Colors.green[700],
                                         fontWeight: FontWeight.w600,
